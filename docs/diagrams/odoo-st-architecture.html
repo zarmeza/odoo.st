@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>odoo.st — architecture diagram</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>body{background:#0e1117;color:#e6e6e6;font-family:sans-serif;padding:24px}h1{font-size:20px}h2{font-size:16px;margin-top:32px}</style>
+</head>
+<body>
+<h1>odoo.st — delivery architecture</h1>
+<div class="mermaid">
+flowchart TB
+    Client[Client / dev team] -->|git push| Repo[Git repo<br/>main / staging branches]
+    Repo --> CP[odoo.st control plane]
+    CP -->|deploy| Cloud[Cloud deployment<br/>Odoo Cloud production]
+    CP -->|import / export| Prem[On-prem deployment<br/>client box / infra]
+    CP -->|neutralize copy| Stg[Staging instance<br/>neutralized duplicate]
+    Cloud -->|auto backup daily| BkpCloud[(Backup<br/>dump + filestore)]
+    Prem -->|manual backup| BkpPrem[(Backup)]
+    Stg -->|manual backup| BkpStg[(Backup)]
+    Stg -->|mail catcher| Mail[Outgoing mail intercepted]
+    Stg -->|cron disabled / test mode| Test[Payments, shipping, IAP → test mode]
+</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true});</script>
+</body>
+</html>

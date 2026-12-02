@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>odoo.sh — branches workflow</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>body{background:#0e1117;color:#e6e6e6;font-family:sans-serif;padding:24px}h1{font-size:20px}</style>
+</head>
+<body>
+<h1>odoo.sh — branch / environment workflow</h1>
+<div class="mermaid">
+flowchart LR
+    subgraph Stages["Odoo.sh stages"]
+        Dev[Development]
+        Stg[Staging<br/>neutralized copy]
+        Prod[Production<br/>main]
+    end
+    Repo[Git branches] -->|build| Stg
+    Repo -->|build| Prod
+    Stg -->|QA / upgrade tests| Gate{Approved?}
+    Gate -->|yes| Prod
+    Gate -->|no| Dev
+    Prod -->|auto backup daily| Bkp[(Backup: dump + filestore + logs + sessions)]
+    Prod -->|restore into| Stg2[Staging restore]
+</div>
+<script>mermaid.initialize({startOnLoad:true});</script>
+</body>
+</html>
